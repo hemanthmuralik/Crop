@@ -46,7 +46,7 @@ if st.button("Recommend crop"):
     for col, (p, crop) in zip(st.columns(3), top):
         with col:
             try:
-                st.image(fetch_photo(PAGES.get(crop, crop.title())), use_container_width=True)
+                st.markdown(f'<img src="{fetch_photo(PAGES.get(crop, crop.title()))}" style="width:100%;height:200px;object-fit:cover">', unsafe_allow_html=True)
             except Exception:
                 st.write("🌱 Photo unavailable")
             st.progress(float(p), text=f"{crop.title()}: {p:.0%}")
